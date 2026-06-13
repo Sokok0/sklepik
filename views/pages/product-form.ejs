@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+<section class="auth-box">
+  <h1><%= product ? 'Edycja produktu' : 'Nowy produkt' %></h1>
+  <form method="post" action="<%= action %>" class="stack-form">
+    <label>
+      Nazwa
+      <input type="text" name="name" value="<%= product ? product.name : '' %>" required>
+    </label>
+    <label>
+      Kategoria
+      <input type="text" name="category" value="<%= product ? product.category : '' %>" required>
+    </label>
+    <label>
+      Cena
+      <input type="number" name="price" value="<%= product ? product.price : '' %>" required>
+    </label>
+    <label>
+      Opis
+      <textarea name="description" rows="5" required><%= product ? product.description : '' %></textarea>
+    </label>
+    <button type="submit">Zapisz</button>
+  </form>
+</section>
+</main>
+
+<%- include('../partials/footer') %>

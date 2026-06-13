@@ -1,0 +1,18 @@
+<header class="topbar">
+  <a class="brand" href="/">Portal aukcyjny</a>
+  <nav class="nav">
+    <% if (currentUser) { %>
+      <% if (currentUser.role === 'seller') { %>
+        <a href="/seller/dashboard">Panel sprzedawcy</a>
+      <% } else { %>
+        <a href="/client/dashboard">Panel klienta</a>
+      <% } %>
+      <form action="/auth/logout" method="post" class="inline-form">
+        <button type="submit">Wyloguj</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/login">Logowanie</a>
+      <a href="/auth/register">Rejestracja</a>
+    <% } %>
+  </nav>
+</header>

@@ -1,0 +1,34 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+
+<section class="panel">
+  <form method="get" action="/" class="filters">
+    <input type="text" name="query" placeholder="Szukaj produktu" value="<%= filters.query || '' %>">
+    <input type="text" name="category" placeholder="Kategoria" value="<%= filters.category || '' %>">
+    <select name="sort">
+      <option value="">Sortowanie</option>
+      <option value="price-asc">Cena rosnąco</option>
+      <option value="price-desc">Cena malejąco</option>
+    </select>
+    <button type="submit">Filtruj</button>
+  </form>
+</section>
+
+<section class="grid">
+  <% products.forEach((product) => { %>
+    <article class="card">
+      <p class="meta"><%= product.category %></p>
+      <h2><a href="/products/<%= product.id %>"><%= product.name %></a></h2>
+      <p><%= product.description %></p>
+      <div class="row">
+        <strong><%= product.price %> zł</strong>
+        <span>👍 <%= product.likes %> | 👎 <%= product.dislikes %></span>
+      </div>
+    </article>
+  <% }) %>
+</section>
+</main>
+
+<%- include('../partials/footer') %>

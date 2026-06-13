@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+<section class="auth-box">
+  <h1>Logowanie</h1>
+  <form method="post" action="/auth/login" class="stack-form">
+    <label>
+      E-mail
+      <input type="email" name="email" required>
+    </label>
+    <label>
+      Hasło
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit">Zaloguj</button>
+  </form>
+</section>
+</main>
+
+<%- include('../partials/footer') %>

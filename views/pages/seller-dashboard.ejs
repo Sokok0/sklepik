@@ -1,0 +1,39 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+<section class="panel">
+  <h1>Panel sprzedawcy</h1>
+  <a class="button-link" href="/seller/products/new">Dodaj produkt</a>
+</section>
+
+<section class="grid">
+  <% products.forEach((product) => { %>
+    <article class="card">
+      <h2><%= product.name %></h2>
+      <p><%= product.category %></p>
+      <div class="row">
+        <a href="/seller/products/<%= product.id %>/edit">Edytuj</a>
+        <form method="post" action="/seller/products/<%= product.id %>/delete" class="inline-form">
+          <button type="submit">Usuń</button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="panel">
+  <h2>Zamówienia na Twoje produkty</h2>
+  <% if (orders.length === 0) { %>
+    <p>Brak zamówień.</p>
+  <% } %>
+  <% orders.forEach((order) => { %>
+    <article class="card">
+      <p>Produkt: <%= order.productId %></p>
+      <p>Klient: <%= order.userId %></p>
+    </article>
+  <% }) %>
+</section>
+</main>
+
+<%- include('../partials/footer') %>

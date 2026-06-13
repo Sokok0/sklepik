@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+<section class="panel">
+  <p class="meta"><%= product.category %></p>
+  <h1><%= product.name %></h1>
+  <p><%= product.description %></p>
+  <div class="row">
+    <strong><%= product.price %> zł</strong>
+    <span>👍 <%= product.likes %> | 👎 <%= product.dislikes %></span>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="post" action="/client/products/<%= product.id %>/reaction" class="inline-actions">
+    <button type="submit" name="reaction" value="like">Lubię</button>
+    <button type="submit" name="reaction" value="dislike">Nie lubię</button>
+  </form>
+
+  <% if (currentUser && currentUser.role === 'client') { %>
+    <form method="post" action="/client/products/<%= product.id %>/order" class="stack-form">
+      <button type="submit">Zamów produkt</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="panel">
+  <h2>Dodaj opinię</h2>
+  <form method="post" action="/client/products/<%= product.id %>/review" class="stack-form">
+    <label>
+      Ocena
+      <select name="rating">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </label>
+    <label>
+      Komentarz
+      <textarea name="comment" rows="4"></textarea>
+    </label>
+    <button type="submit">Dodaj opinię</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Opinie</h2>
+  <% if (product.reviews.length === 0) { %>
+    <p>Brak opinii.</p>
+  <% } %>
+  <% product.reviews.forEach((review) => { %>
+    <article class="review">
+      <strong>Ocena: <%= review.rating %>/5</strong>
+      <p><%= review.comment %></p>
+    </article>
+  <% }) %>
+</section>
+</main>
+
+<%- include('../partials/footer') %>

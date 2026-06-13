@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main class="container">
+<section class="auth-box">
+  <h1>Rejestracja</h1>
+  <form method="post" action="/auth/register" class="stack-form">
+    <label>
+      Imię i nazwisko
+      <input type="text" name="name" required>
+    </label>
+    <label>
+      E-mail
+      <input type="email" name="email" required>
+    </label>
+    <label>
+      Hasło
+      <input type="password" name="password" required>
+    </label>
+    <label>
+      Rola
+      <select name="role">
+        <option value="client">Klient</option>
+        <option value="seller">Sprzedawca</option>
+      </select>
+    </label>
+    <button type="submit">Utwórz konto</button>
+  </form>
+</section>
+</main>
+
+<%- include('../partials/footer') %>
